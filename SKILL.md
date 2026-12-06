@@ -17,7 +17,7 @@ description: >-
 
 ## Core Philosophy (核心心法)
 
-1. **Formal Register, Smooth Flow (严正书面语与顺畅因果链)**: **用词保持严正的 IEEE 期刊书面语，但把憋气的长定语拆开，补上克制的书面逻辑词**（中文如 `由于 / 然而 / 若 / 为此 / 相比之下 / 其中`，英文如 `Because / However / To address this / Rather than / In contrast / In particular`）。既严禁滑向口语化大白话，也避免删连词删成干硬跳跃的“电报体”（英文每分句宜控制在 25 词内，中文每分句 15–28 字）。
+1. **Formal Register, Plain CET-4/6 Vocabulary, Smooth Flow (严正句式、四六级平实词汇与顺畅因果链)**: **句式保持严正的 IEEE 期刊书面语，但把憋气的长定语拆开，补上克制的书面逻辑词**（中文如 `由于 / 然而 / 若 / 为此 / 相比之下 / 其中`，英文如 `Because / However / To address this / Rather than / In contrast / In particular`），既严禁滑向口语化大白话，也避免删连词删成干硬跳跃的“电报体”（英文每分句宜控制在 25 词内，中文每分句 15–28 字）。**英文选词坚持四六级高频常见词（Plain Academic English）**：除领域标准专业术语外，一律优先使用何恺明式的四六级常见实词（如 `use, show, keep, remove, reduce, match, shift, split`），**严禁堆砌 GRE 生僻大词或华丽辞藻炫技**（如 `ameliorate, elucidate, plethora, quintessential, overarching, meticulously`）。
 2. **Mechanisms Over Adjectives (零吹嘘原则)**: 绝不替读者下价值判断（严禁自夸“有效、显著、巧妙、创新性、极具挑战性、鲁棒”）。只陈述物理/数学上发生了什么变化、执行了什么算子、改变了多少百分点。
 3. **Intuition First, Zero Undefined Symbols (直觉先于符号，严禁未解释字母)**: 每个小节或公式前先用一句话交代设计目的或物理图像，再引入数学符号；**公式中首次出现的每一个字母、上下标、集合、算子与维度都必须在上下文中明确定义，严禁凭空冒出未解释的符号**。
 4. **Skimmable Skeleton (可跳读骨架)**: 疲惫的审稿人即使**只读每一段的第一句 + 所有图表标题（Captions）**，也必须能完整还原全文 90% 的论证链与实验结论。
@@ -101,8 +101,9 @@ description: >-
    - 拆开憋气的欧化前置长定语（如二十多字含 $\ge 3$ 个嵌套 `的`、憋到句尾才出主干的句子），改为“主干先出 + 分句顺承”，同时保持严正书面语体，绝不口语化。
    - 英文单句若超过 28 词或含多层 `which / by V-ing / in order to` 嵌套，或一个冒号串联四五篇文献超过 35 词，拆分为节奏均匀的句子。
    - 将空泛主语（“本模块实现了……”）替换为具体数学/视觉对象（“双线性插值在四个近邻网格点上采样……”、“恒等快捷连接直接跨层传递输入特征……”）。
-3. **Pass 3 — 词汇刮骨去套话 (Zero-Hype De-Fluffing)**：
+3. **Pass 3 — 词汇刮骨去套话与生僻词降维 (Zero-Hype & CET-4/6 Plain Words)**：
    - 对照 [exemplars_and_patterns.md](./references/exemplars_and_patterns.md) 黑名单，彻底清除主观程度副词与 AI 高频腔（`显著、有效、巧妙、大幅、极具挑战、严重受限、赋能、旨在、有机结合` / `significantly, effectively, novel, intricate, leverage, empower`），全部替换为具体机制或精确差值。
+   - **英文降维至四六级常见词**：将非术语类的 GRE 生僻词、炫技长词统一替换为精准简短的四六级常见词（如 `utilize → use`, `elucidate → show/clarify`, `ameliorate/mitigate → reduce`, `quintessential → typical`, `plethora/myriad → many`）。
 4. **Pass 4 — 事实、符号与术语一致性核验 (Integrity & Symbol Audit)**：
    - 严禁捏造任何实验数值、引文或未提供的实验细节。
    - **逐公式清点符号**：逐一核对每个公式里的字母、上下标、算子与矩阵维度是否均已在首次出现处明确定义，严禁出现未解释的孤立字母或同符异义。

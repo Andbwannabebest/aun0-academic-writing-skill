@@ -63,7 +63,8 @@
 | *In recent years, X has attracted tremendous attention...* | Delete; open directly with the task definition or core phenomenon. |
 | *suffers from severe limitations / drastically degrades* | State exact failure mode: *"introduces quantization misalignment"* / *"allows trivial local interpolation"* |
 | *novel / intricate / sophisticated / cutting-edge* | Delete, or use *"simple"*, *"general"*, *"training-free"*, *"closed-form"* (if factually true). |
-| *utilize / leverage / facilitate / empower* | *use* / *enable* / *allow* / *compute* |
+| *utilize / leverage / facilitate / empower* | CET-4/6 plain verbs: *use* / *enable* / *allow* / *compute* |
+| *ameliorate / elucidate / plethora / myriad / quintessential / overarching* | Ban GRE/pompous words; use CET-4/6 words: *reduce / show / many / typical / main* |
 | *Extensive experiments demonstrate the superiority of...* | *"Evaluated on COCO val2017 (5,000 images) and test-dev, our method achieves..."* |
 | *It is worth noting that / Importantly / Crucially* | Delete; let sentence position (paragraph opener or closer) carry emphasis. |
 | *To alleviate this issue, we meticulously design a...* | *"To address this, we replace quantized pooling with..."* / *"Motivated by this observation, we..."* |
