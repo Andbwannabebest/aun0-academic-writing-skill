@@ -1,41 +1,26 @@
-# aun0写作 (aun0 Academic Paper Writing Skill)
+# aun0写作 2.7
 
-面向计算机视觉与机器学习顶会顶刊（CVPR / ICCV / ECCV / NeurIPS / ICLR / IEEE TPAMI / TMM / TIFS）的中英文学术论文写作、润色、去 AI 味、翻译与审稿 Agent Skill。
+面向计算机视觉、多媒体与机器学习论文的中英文学术写作技能。按交付目标区分作者撰写、审稿核查与忠实翻译。内部核查帮助校准结论，正文围绕研究问题和直接证据展开。支持 LaTeX 保护与按任务加载的领域资料。
 
-融合 **Kaiming He**（*MAE*、*Mask R-CNN*、*ResNet*）的极简短句与受控消融范式、**ConvNeXt** 的缺口递进叙事、**Simon Peyton Jones** 的直觉先行结构，以及 **IEEE Transactions** 的严正书面事实文风。
+## 使用
 
-## 核心特性
-
-- **语体与选词标尺**：保持严正的 IEEE 期刊书面句式，英文坚持**四六级高频平实词（拒绝 GRE 生僻炫技词）**；拆开憋气的欧化长定语，补齐克制的书面逻辑词，拒绝口语化大白话与干硬“电报体”。
-- **六大章节完整规范**：
-  1. **Abstract**：`6–8 句` 机制闭环（任务与失效机制 $\rightarrow$ 一句话破题 $\rightarrow$ 数学协同 $\rightarrow$ 受控与全库数据）。
-  2. **Introduction**：五步漏斗 + 动笔前因果填空句 + 第 5 步受控增益首尾呼应。
-  3. **Related Work**：按任务与技术路线分组，单篇只切核心操作，每节按对应创新点客观收尾。
-  4. **Method**：Overview 立全局契约 + 子模块缺口接力 + 代码张量流 + **符号零盲区（严禁未解释字母）** + 分三级按需讲透机制。
-  5. **Experiments**：固定四步顺序（`Setup → Main Results → Ablations［核心到外围］ → Qualitative & Limitations`）+ **段段锚定图表，无增量水段整段剔除**。
-  6. **Conclusion**：单段 `4–5 句` 零背景收口，提炼机制规律（Takeaway），按会议/期刊二选一克制收尾，严禁万金油展望。
-- **四轮强制打磨流程（4-Pass Workflow）**：结构与水段剔除 $\rightarrow$ 长定语拆解与主语实体化 $\rightarrow$ 去套话与禁用词清洗 $\rightarrow$ 事实与公式符号逐项清点。
-
-## 目录结构
-
-```text
-aun0写作/
-├── SKILL.md                          # 核心写作规范与四轮强制执行清单
-├── references/
-│   └── exemplars_and_patterns.md     # 顶刊写法拆解、中英文禁用词替换表与正反改写范例
-└── README.md
-```
-
-## 安装与使用
-
-将本仓库克隆或复制到 Agent 的全局或项目 `skills` 目录下即可：
+将仓库根目录作为 `aun0-academic-writing-skill` 放入技能目录，保留 [SKILL.md](SKILL.md)、references 与 domains 的相对路径。Codex 版另含 agents/openai.yaml。Codex 全局安装可使用以下命令，适用于目标目录尚不存在的情况。
 
 ```bash
-# Antigravity / Gemini 全局技能目录
-git clone <repo-url> ~/.gemini/config/skills/aun0写作
-
-# 或项目级技能目录
-git clone <repo-url> .agents/skills/aun0写作
+git clone https://github.com/Andbwannabebest/aun0-academic-writing-skill.git ~/.codex/skills/aun0-academic-writing-skill
 ```
 
-在对话中直接提及 **“按 aun0写作 润色/撰写/审阅……”** 即可自动激活。
+项目级安装可放在 `.agents/skills/aun0-academic-writing-skill`。Gemini / Antigravity 的本地安装示例路径为 `~/.gemini/config/skills/aun0写作`。克隆得到的是仓库当前发布的版本。使用本地修订版时保留相应环境的技能名称。
+
+用“aun0写作”或 `$aun0-academic-writing-skill` 指定技能。按需要提供目标文字、数据与期望的修改幅度。
+
+2.7 加入段落去重、句子信息分配与翻译具体程度检查。[作者偏好](references/author_style.md) 记录已明确的写作取向，适用于起草与改写。公开版用虚构示例说明作者偏好，固定试写题也使用虚构材料。
+
+- “用 aun0写作，根据这张表写一段英文消融分析。先找能单独比较的两行。”
+- “按 aun0写作 润色这段 LaTeX。保留段落和公式，只返回正文。”
+- “用 aun0写作 把摘要译成英文，保留原文对不确定性的表述。”
+- “用 aun0写作 重组引言，让读者理解为什么错位会造成伪变化。”
+- “用 aun0写作 审阅方法和实验，指出哪些机制还缺少验证。”
+- “用 aun0写作 核对摘要、图注和表格中的数字与评测设置。”
+
+[主文件](SKILL.md) 给出六种任务的边界和必读参考映射。[范例手册](references/exemplars_and_patterns.md) 含七组改写对照和原论文示例。领域资料分别覆盖[变化检测、遥感和配准](domains/remote_sensing.md)与[异常检测](domains/anomaly_detection.md)。[固定测试题](tests/writing_cases.md) 仅用于维护时复测。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "aun0写作"
+  short_description: "中英文学术论文写作、润色与审阅，核查消融对照、公式和结论依据"
+  default_prompt: "用 $aun0-academic-writing-skill 润色这段论文，保留原意、数值与 LaTeX 标记。"

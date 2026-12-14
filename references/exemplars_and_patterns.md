@@ -1,93 +1,119 @@
-# aun0写作：顶刊范文拆解与去套话替换手册
+# 范例手册
 
-本参考手册配合 `SKILL.md` 使用，基于 **何恺明（Kaiming He）**（*MAE*、*Mask R-CNN*、*ResNet*）、**ConvNeXt** 以及 **IEEE Transactions** 公开经典论文，提供具体的结构模板、中英文去套话对照词典与正反改写范例。
+先按任务选例。下列七组对照为虚构教学材料，后文另列原论文与自设数学例。只借鉴改写思路，写作时沿用用户自己的事实、引用和设置。
 
----
+## 七组改写对照
 
-## 1. Kaiming He's Signature Techniques (何恺明招牌写法拆解)
+### A 中文长定语
 
-### A. 引言五步漏斗立题与首尾闭环
-不要写 *“Self-supervised learning is popular, and many vision methods exist, but they are slow and suboptimal”*。动笔前先填好连接第 2 步（失效机制）与第 3 步（核心思路）的因果锚点句：
-> 现有方法在 **［具体条件］** 下，会因为 **［某个操作或假设］** 出现 **［可观察的错误］**，所以我们 **［针对原因做了什么改变］**。
+**原稿**　针对类别样本数差异较大时按样本均匀抽取所导致的少数类入选次数过少的问题，本文采用先对类别进行均匀抽取再从所选类别中随机抽取样本的方式。
 
-围绕这句话展开五个写作任务（段落数随内容自然伸缩，不必硬压成五段）：
-1. **交代任务与关键难点**：直接点明任务输入输出，以及当前设定（如逐像素实例对齐、高冗余视觉信号的掩码建模）为什么难。
-2. **解释现有方法的失效机制**：客观指出在什么条件下、哪一个具体操作/假设会造成什么可观察的错误（可配合图 1 展示错例，不做情绪化贬低）。
-3. **从观察推出核心思路**：在同一样例上展示改动该操作后的直接变化（如空间错位消除、局部插值捷径被阻断），顺势引出核心思路（*“Driven by this observation / Motivated by this observation...”*）。
-4. **说明完整方法怎样运行**：说明核心思路如何嵌入从输入到输出的完整流程，以及其余配套分支各自承担什么互补角色、计算/训练代价如何。
-5. **用实验结果收尾（首尾呼应）**：严格呼应开头的因果句——**先报告核心改动在受控单变量下的前后差异**（验证核心思路本身有效），**再报告完整方法在全基准上的整体表现**，最后列出 3 条纯事实贡献。
+**改写**　各类别的样本数相差较大，按样本均匀抽取时，少数类很少入选。为增加少数类的抽样机会，我们先等概率选取类别，再从该类随机抽取样本。
 
-### B. 算子直白命名法 (*Mask R-CNN* 模式)
-- **反例（缩写浓汤）**：*“We propose a Cross-Granularity Pixel-Aware Spatial Calibration Network (CG-PSCN) equipped with a Bilinear De-Quantization Aggregator (BDQA).”*
-- **何恺明写法**：*“Mask R-CNN extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recognition... To fix the misalignment, we propose a simple, quantization-free layer, called RoIAlign, that faithfully preserves exact spatial locations.”*
-- **核心启示**：如果要起名字，直接命名**具体的几何/代数操作**（如 `RoIAlign`、`Matrix NMS`、`Patch Merging`、`Depthwise Separable Conv`），绝不拼凑华丽形容词缩写。
+**依据**　先交代抽样困难，再写两步操作。“增加抽样机会”没有被扩大为“提高分类精度”。
 
-### C. “Main Properties” 消融实验原则 (*MAE* Section 4.1 模式)
-1. **严格控制变量**：从零设计实验时优先按核心设计维度拆分成独立小表（如 *Masking ratio*、*Decoder depth*、*Reconstruction target*、*Data augmentation*）；改写已有组合表时在正文中每次固定其余列、只对比单一变量。
-2. **表题三段式自包含**：
-   > **Table 1. Decoder depth.** A deep decoder can improve linear probing accuracy. Default settings are marked in gray.
-   *（结构：粗体属性名 $\rightarrow$ 一句话客观实验结论 $\rightarrow$ 默认配置说明。）*
-3. **平静报告“反直觉与简单胜出”**：当简单方案在某处优于复杂方案时（如 *MAE* 中简单随机掩码优于块掩码、直接预测原始像素优于预测离散 dVAE 词元），坦然点明而不遮掩。局部坦诚会极大增强审稿人对核心涨点的信任。
+### B 英文消融
 
----
+**原稿**　Our meticulously designed gate plays a pivotal role in unlocking superior performance. With the same backbone and training schedule, it remarkably boosts AP from 41.2 to 42.0, fully demonstrating its effectiveness.
 
-## 2. ConvNeXt “缺口递进链” (避免模块拼凑感)
+**改写**　With the backbone and training schedule fixed, adding the gate increased AP from 41.2 to 42.0.
 
-当方法包含多个串联步骤时，严禁写成并列购物清单（“第一我们用了 A，第二我们加了 B，第三我们引入了 C”）。
+**依据**　报告唯一改动、控制条件和结果。AP 使用 0–100 刻度，无需把差值写成百分比或声称统计显著。
 
-必须用**前一步输出留下的缺口**串联下一步（以 *ConvNeXt* 演化为例）：
-1. **步骤 1 解决误差 X，但暴露瓶颈 Y**：*“将宏观阶段配比与无重叠分块下采样对齐至 Swin Transformer 后，标准 $3\times 3$ 卷积的有效感受野仍窄于窗口自注意力。”*
-2. **步骤 2 补齐瓶颈 Y，创造条件 Z**：*“将深度可分离卷积核扩大至 $7\times 7$ 扩展了空间混洗范围，但大核逐通道卷积在宽通道下直接堆叠会显著抬高逐点投影的计算量。”*
-3. **步骤 3 利用条件 Z 完成闭环**：*“将深度卷积移至瓶颈前端并采用倒置通道扩展比，在不增加浮点运算量的前提下保留了大感受野特征。”*
+### C 复杂结果与防御性表达
 
----
+**背景**　完整表格列出三类样本的 F1。基线为 81%、72%、63%，改用分层采样后为 80%、76%、69%。其余设置相同。本段回答类别等权平均表现如何。
 
-## 3. 中英文“去 AI 味 / 去浮夸”替换词典
+**原稿**　虽然新方法在第一类上略逊一筹，没能做到全面领先，但我们认为这并不影响它的整体价值。类别平均 F1 从 72% 提高至 75%，说明方法仍有一定的可取之处。
 
-### 中文学术论文禁用词与替换法
+**改写**　采用分层采样后，三个类别的等权平均 F1 从 72% 提高到 75%。其中第三类的 F1 从 63% 提高到 69%。
 
-| 禁用词 / AI 套话 (一律删改) | aun0写作冷峻替换法 |
-| :--- | :--- |
-| 为了有效解决……极具挑战性的难题 | 直接陈述物理矛盾：*“两次离散坐标取整使池化特征与原图之间产生亚像素级空间错位。”* |
-| 创新性地提出了 / 巧妙地设计了 | *“本文提出……”* / *“本文用 [数学对象] 约束……”* |
-| 显著提升了 / 大幅优于 / 全面碾压 | 直接报百分点差值：*“在 COCO 上将掩码 AP 提高 3.1 个百分点（其中 $\text{AP}_{75}$ 提高 4.4 个百分点）。”* |
-| 充分证明了本文方法的优越性与鲁棒性 | 删掉整句，改为跨设定事实：*“在 ResNet-50 与 ResNeXt-101 两种骨干下均可观察到一致的对齐收益。”* |
-| 值得注意的是 / 需要特别指出的是 | 直接删掉；若是关键转折，改为克制设问：*“一个自然的问题是：……”* |
-| 此外 / 进一步地 / 进而（空洞并列堆砌） | 删去无意义的并列填充词；需要衔接时改用克制的书面逻辑词（`由于 / 然而 / 若 / 为此 / 相比之下 / 其中`），避免干硬电报体 |
-| 赋能 / 旨在 / 致力于 / 有机融合 / 深度挖掘 | 换成具体算子：*双线性采样、逐通道缩放、按块掩码、逐元素相加、正交投影* |
+**依据**　只需一句总体贡献时，写到平均 F1 即可。若问题改为“各类是否都受益”，同表应写“第二、三类的 F1 分别提高 4 和 6 个百分点，第一类下降 1 个百分点。”涉及第一类的应用结论应在相应段落报告其表现。若原稿只有文字记录，保留原有分项事实。
 
-### 英文学术论文禁用词与替换法
+### D 从观察到设计
 
-| Banned Cliché / AI-ism (Strip) | Kaiming / Transactions Style Replacement |
-| :--- | :--- |
-| *In recent years, X has attracted tremendous attention...* | Delete; open directly with the task definition or core phenomenon. |
-| *suffers from severe limitations / drastically degrades* | State exact failure mode: *"introduces quantization misalignment"* / *"allows trivial local interpolation"* |
-| *novel / intricate / sophisticated / cutting-edge* | Delete, or use *"simple"*, *"general"*, *"training-free"*, *"closed-form"* (if factually true). |
-| *utilize / leverage / facilitate / empower* | CET-4/6 plain verbs: *use* / *enable* / *allow* / *compute* |
-| *ameliorate / elucidate / plethora / myriad / quintessential / overarching* | Ban GRE/pompous words; use CET-4/6 words: *reduce / show / many / typical / main* |
-| *Extensive experiments demonstrate the superiority of...* | *"Evaluated on COCO val2017 (5,000 images) and test-dev, our method achieves..."* |
-| *It is worth noting that / Importantly / Crucially* | Delete; let sentence position (paragraph opener or closer) carry emphasis. |
-| *To alleviate this issue, we meticulously design a...* | *"To address this, we replace quantized pooling with..."* / *"Motivated by this observation, we..."* |
+**原稿**　同一批数据中的录音时长不同。为充分利用音频信息，本文采用掩码机制，在均值池化时排除补齐的帧。
 
----
+**改写**　同一批录音的时长不同，短录音需要补齐更多帧。若把补齐帧计入均值，短录音中有效帧的权重总和就会降低。池化时，掩码标出有效帧，分母只计入这些帧的数量，分子也只累加这些帧的特征。
 
-## 4. 正反改写对比示范 (Before & After)
+**依据**　用平均运算说明长度差异为什么重要。只有材料支持时才写实际性能收益。
 
-### 示例 0：语体平衡标尺示范——摘要（严正 IEEE 书面语 + 顺畅因果链）
-- **核心标尺**：用词保持严正的 IEEE 期刊书面语（拒绝口语化大白话），同时把憋气的长定语拆开，补上克制的书面逻辑词（`由于 / 若 / 为此 / 其中`、`Because / To address this / Rather than / In particular`），消除干硬跳跃的“电报体”。
-- **中文范例（以经典的区域对齐实例分割为例，`2 + 1 + 2 + 2 = 7` 句闭环）**：
-  > 实例分割需要同时定位图像中的每个目标个体并预测其像素级掩码。由于区域池化（`RoIPool`）对连续候选框坐标与网格边界执行两次离散取整，粗步幅特征与原图位置之间会产生空间错位。若同时采用跨类别竞争的多分类 Softmax 预测掩码，类别分类与逐像素定位便会相互干扰。为此，本文提出两阶段实例分割框架 Mask R-CNN，在框识别分支旁并行引入无量化的像素掩码分支。该框架通过 `RoIAlign` 在每个网格单元内按连续浮点坐标双线性插值采样特征，消除取整引入的位置偏差。掩码分支随后利用小型全卷积网络输出各类独立掩码，仅对真实框类别施加逐像素二值交叉熵损失。在 COCO 测试集上，Mask R-CNN 取得 37.1% 的掩码 AP，前向速度保持在每秒 5 帧。其中，在相同 ResNet-50-FPN 骨干下将 `RoIPool` 替换为 `RoIAlign` 可使掩码 AP 提升 3.0 个百分点，解耦二值掩码损失相比多分类 Softmax 再提升 5.5 个百分点。
-- **英文范例**：
-  > Instance segmentation requires detecting every object instance in an image while predicting its pixel-level mask. Because region-of-interest pooling (`RoIPool`) quantizes both continuous box coordinates and bin boundaries, coarse-stride features become spatially misaligned with input pixels. Coupling spatial mask prediction with a multi-class per-pixel softmax further introduces unnecessary competition across categories. To address this, we present Mask R-CNN, a two-stage framework that adds a quantization-free mask branch in parallel with bounding-box recognition. Rather than rounding coordinates to discrete feature cells, `RoIAlign` samples exact floating-point locations within each bin via bilinear interpolation. A lightweight fully convolutional head then predicts one binary mask per class and optimizes per-pixel binary cross-entropy only on the ground-truth category. Evaluated on COCO test-dev, Mask R-CNN reaches 37.1% mask AP while running at 5 frames per second. In particular, under an identical ResNet-50-FPN backbone, replacing `RoIPool` with `RoIAlign` improves mask AP by 3.0 points, and decoupling binary mask prediction adds 5.5 points over multi-class softmax.
+### E 作者与模型的分工
 
-### 示例 1：方法与公式解释（代码数据流 + 符号零盲区 + 按需讲机制）
-- **改写前（套话堆砌 + 拿汉字念公式 + 漏定义符号 $G, \lambda, I_M$）**：
-  > 为了进一步提升特征线性重建的数值稳定性与泛化能力，我们创新性地引入了岭正则化闭式求解模块。具体而言，如公式 (4) 所示，我们将正则项 $\lambda\|W\|_F^2$ 加入到平方误差损失函数中进行优化，通过对 $W$ 求导并令导数为 0，从而巧妙地得到了 $(G+\lambda I_M)W = X^\top Y$ 来求解权重矩阵 $W$。
-- **aun0写作改写后（目的 $\rightarrow$ 完整符号定义 $\rightarrow$ 退化边界与计算开销）**：
-  > 为在支持样本少于特征维度时稳定拟合跨块线性重建权重，给定支持特征矩阵 $X\in\mathbb{R}^{d\times M}$（$d$ 为特征维度，$M$ 为支持样本数）与查询特征矩阵 $Y\in\mathbb{R}^{d\times N}$（$N$ 为查询样本数），我们在平方重建误差上求解带 $L_2$ 正则的权重矩阵 $W\in\mathbb{R}^{M\times N}$：$\min_{W}\|Y - XW\|_F^2 + \lambda\|W\|_F^2$，其中 $\lambda>0$ 为岭正则系数，$\|\cdot\|_F$ 表示 Frobenius 范数。令关于 $W$ 的梯度为零，即得线性方程组 $(G + \lambda I_M)W = X^\top Y$，其中 $G = X^\top X\in\mathbb{R}^{M\times M}$ 为支持集 Gram 矩阵，$I_M$ 为 $M$ 阶单位矩阵。由于 $G$ 半正定且 $\lambda>0$，系数矩阵 $G+\lambda I_M$ 严格正定可逆；当查询特征与全部支持样本正交（$X^\top Y = 0$）时，解退化为 $W=0$。实现中将 $M\times M$ 样本空间分解离线预存复用，避免在在线阶段对 $d\times d$ 高维通道空间直接求逆。
+**原稿**　我们固定编码器。我们让分类头读取编码器输出。我们只训练分类头，我们在每个训练轮次结束后计算验证集准确率。
 
-### 示例 2：消融实验分析（英文）
-- **Before (喜报播音员风)**：
-  > Table 1 clearly demonstrates the remarkable effectiveness of both our proposed random masking strategy and high masking ratio. As can be seen, 75% random masking achieves the best performance of 84.9% accuracy, significantly outperforming block-wise and grid-wise sampling by a large margin and proving its strong superiority.
-- **After (何恺明克制读表 + 坦诚权衡风)**：
-  > A natural question is whether structured masking outperforms simple uniform sampling under high masking ratios. Table 1 compares random, block-wise, and grid-wise sampling on ImageNet-1K using a ViT-Large backbone pretrained for 800 epochs. Random sampling at a 75% masking ratio reaches 84.9% fine-tuning accuracy and 73.5% linear probing accuracy, exceeding block-wise masking at 50% (83.9% fine-tuning, 72.3% linear) and at 75% (82.8% fine-tuning, 63.9% linear). While grid-wise sampling preserves regular spatial coverage, its lower task difficulty reduces linear probing accuracy to 66.0%, showing that unstructured high-ratio masking better suppresses local interpolation shortcuts.
+**改写**　我们冻结编码器，只训练分类头。分类头接收编码器输出的特征。每轮训练结束后，我们在验证集上计算准确率。
+
+**依据**　保留实验者的选择与评估动作，模型部件说明数据流。允许第一人称自然重复。
+
+### F 公式解释
+
+**原稿**　为使权重只按相对大小起作用，给定非负权重 $w_i$ 和分数 $s_i$，最终分数为 $s=\sum_i w_i s_i/\sum_i w_i$，即乘积的和除以权重的和。权重之和为正。
+
+**改写**　为使最终分数只取决于各项权重的相对大小，我们将非负权重归一化后对分数加权求和，得到 $s=\sum_i w_i s_i/\sum_i w_i$。其中 $s_i$ 和 $w_i$ 分别是第 $i$ 项的分数与权重，且 $\sum_i w_i>0$。所有权重同时乘以同一正数时，$s$ 保持不变。
+
+**依据**　这里假设材料已说明设计目的。只有公式时直接说明归一化的数学性质，勿代作者补写动机。
+
+### G 把篇幅留给关键选择
+
+**原稿**　向量归一化分为两步。先对各分量平方、求和并开平方，再用每个分量除以所得的非零范数。然后按余弦相似度从每类保留一个近邻，避免候选集中在单个类别。
+
+**改写**　为避免同一类别占据多个候选位置，我们按类检索近邻。非零向量经 L2 归一化后，每个类别只保留与查询向量余弦相似度最高的一个样本。
+
+**依据**　展开候选如何确定，保留常规计算的范数、有效条件与排序依据。若工作贡献在于新的归一化方法，就应相应调整详略。
+
+## 同一组事实的作者与审稿人写法
+
+以下为虚构示例。同一硬件上，改用稀疏索引后，平均查询延迟从 18 ms 降至 12 ms，峰值内存从 4 GB 增至 5 GB。原稿据此称“该索引满足所有移动设备的运行要求”。
+
+**作者撰写实验结果**　“在相同硬件上，稀疏索引将平均查询延迟从 18 ms 缩短至 12 ms，峰值内存从 4 GB 增至 5 GB。”两个变化共同说明资源开销，写到数据即可。
+
+**审稿人核查主张**　“单一硬件上的延迟和内存测量无法覆盖所有移动设备。建议列出目标设备、资源上限及对应实测值，或将结论限定在已测硬件上。”这里评价的是证据覆盖范围。
+
+**给定额外判据**　若用户明确询问是否满足 6 GB 的峰值内存上限，可写“稀疏索引的峰值内存为 5 GB，低于 6 GB 上限。”内存增加和满足内存上限可以同时成立。
+
+## 论文实例与数学示例
+
+### 1. 用一个具体误差引出方法
+
+以 Mask R-CNN 为例，先写清任务对空间位置的要求，再指出量化发生在哪两步。随后用采样操作回答问题，介绍掩码分支，最后在相同配置下给出结果。
+
+> 实例分割需要为每个候选区域预测像素级掩码。RoIPool 先将候选框坐标取整，再量化各池化单元的边界，这两步都可能使提取的特征偏离原位置。RoIAlign 保留连续坐标，并通过双线性插值在各单元内采样。掩码分支为每个类别预测独立的二值掩码，训练时仅计算真实类别的掩码损失。
+
+在此基础上分别选择需要回答的问题。
+
+- **整体表现与速度**。在 COCO test-dev 上，ResNet-101-FPN 配置取得 35.7 mask AP，论文报告其推理速度约为 5 FPS。ResNeXt-101-FPN 配置取得 37.1 mask AP。后一个分数不能配用前一个配置的速度。
+- **区域采样**。在 ResNet-50-C4 的消融中，固定最大池化，RoIPool 与 RoIAlign 的 mask AP 分别为 26.9 和 30.2，差值为 3.3 点。采用平均池化的 RoIAlign 为 30.3。
+- **掩码预测**。另一组 ResNet-50-C4 对照中，softmax 与逐类 sigmoid 的 mask AP 分别为 24.8 和 30.3，差值为 5.5 点。两组对照各有自己的起点，不能把差值相加作为整体收益。
+
+英文可写成 “With ResNet-50-C4 and max pooling, replacing RoIPool with RoIAlign increased mask AP from 26.9 to 30.2. In a separate comparison, independent binary masks achieved 30.3 AP, compared with 24.8 AP for multiclass masks.”
+
+依据见 [Mask R-CNN，Table 1、Figure 5、Table 2(b–c) 与 Inference](https://arxiv.org/pdf/1703.06870#page=5)。
+
+### 2. 比较不同指标时保留方向
+
+MAE 表 1 在 ImageNet-1K 上使用 ViT-L/16，默认预训练 800 轮。表 1(d) 的未归一化像素目标与 dVAE 词元目标在两项指标上的排序相反。
+
+> Predicting unnormalized pixels yielded higher linear probing accuracy than predicting dVAE tokens (73.5% vs. 71.6%). The order reversed after fine-tuning (84.9% vs. 85.3%).
+
+表 1(f) 比较采样策略时固定掩码率，避免把采样方式和掩码率混在一起。
+
+> At a masking ratio of 75%, random sampling yielded 73.5% linear probing accuracy, compared with 66.0% for grid sampling and 63.9% for block sampling. Fine-tuning narrowed the gap between random and grid sampling to 0.9 percentage points (84.9% vs. 84.0%).
+
+若要讨论局部插值是否更容易，需明确这是对结果的解释，并指出重建示例或额外诊断依据。上述精度差本身无法识别模型采用的策略。
+
+依据见 [Masked Autoencoders Are Scalable Vision Learners，Table 1(d, f) 与 Figure 6](https://arxiv.org/pdf/2111.06377#page=5)。
+
+### 3. 用真实依赖串起设计
+
+ConvNeXt 的设计演进可以先写采用倒置瓶颈，再写将逐通道卷积移到通道扩展之前，使其在较少通道上运算，随后比较不同卷积核大小。这样读者能看出计算开销和设计顺序之间的联系。保持通道数和输出尺寸固定时，增加逐通道卷积的核大小改变该层的开销，不能据此说逐点投影的计算量随核大小增加。
+
+依据见 [A ConvNet for the 2020s，Inverted Bottleneck 与 Large Kernel Sizes](https://arxiv.org/pdf/2201.03545#page=4)。
+
+### 4. 先说明求什么，再给公式
+
+以下为自设数学例。若原文只给出目标函数，写作时可以解释其数学性质。离线缓存或求解器的实现细节需要另外的材料。
+
+> 我们用支持样本的线性组合重建查询特征。令支持矩阵 $X\in\mathbb R^{d\times M}$ 和查询矩阵 $Y\in\mathbb R^{d\times N}$ 的每列表示一个 $d$ 维特征，$M$ 和 $N$ 分别为支持样本数和查询样本数。权重矩阵 $W\in\mathbb R^{M\times N}$ 通过最小化 $\|Y-XW\|_F^2+\lambda\|W\|_F^2$ 得到，其中 $\|\cdot\|_F$ 为 Frobenius 范数，$\lambda>0$ 为正则系数。令梯度为零可得 $(X^\top X+\lambda I_M)W=X^\top Y$，其中 $I_M$ 是 $M$ 阶单位矩阵。由于 $X^\top X$ 半正定，正则项使系数矩阵正定，即使支持向量线性相关，解也唯一。
+
+正文需要说明边界时，可补充“若所有查询特征均与支持向量正交，则右端为零，唯一解为 $W=0$。”
