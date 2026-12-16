@@ -52,7 +52,7 @@ description: >-
 | 起草或改写作者正文、按个人风格写作 | [作者偏好](references/author_style.md) |
 | 写作立场、第一人称、中英文表达、翻译或阅读节奏 | [写作原则](references/writing_principles.md) |
 | 起草、润色、去 AI 味、去套话或消除翻译腔 | [去套话与句法](references/humanization.md) |
-| 起草或重组章节、分配篇幅 | [分章节写法](references/section_playbook.md) |
+| 起草、审阅或改写相关工作，组织文献比较与段落衔接，或起草、重组章节及分配篇幅 | [分章节写法](references/section_playbook.md) |
 | 风格模仿、正反改写、防御性表达、实验段落撰写与重写、审后改写 | [范例手册](references/exemplars_and_patterns.md) 中对应对照 |
 | 提炼或判断科学主张、机制归因、核对文献依据 | [证据与结论](references/evidence_and_claims.md) |
 | 实验图表、指标比较、消融、混合结果或负面结果取舍 | [实验分析](references/experiment_analysis.md) |
